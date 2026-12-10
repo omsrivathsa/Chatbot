@@ -1,0 +1,58 @@
+:root {
+  --bg: #f5f5f4; --surface: #ffffff; --text: #1c1917; --muted: #78716c;
+  --border: #e7e5e4; --accent: #4f46e5; --accent-text: #ffffff;
+  --bot: #f0efee; --user: #4f46e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121110; --surface: #1c1b1a; --text: #f5f5f4; --muted: #a8a29e;
+    --border: #2e2c2a; --accent: #818cf8; --accent-text: #12112a;
+    --bot: #2a2826; --user: #818cf8;
+  }
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex; justify-content: center;
+}
+#root { width: 100%; max-width: 640px; display: flex; }
+
+.chat { flex: 1; display: flex; flex-direction: column; background: var(--surface);
+  border-left: 1px solid var(--border); border-right: 1px solid var(--border); min-height: 0; }
+header { display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; border-bottom: 1px solid var(--border); }
+header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+header small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.clear { background: none; border: 1px solid var(--border); color: var(--muted);
+  border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+.clear:hover { color: var(--text); }
+
+.messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 80%; padding: 10px 14px; border-radius: 16px; line-height: 1.45;
+  font-size: 15px; white-space: pre-wrap; word-wrap: break-word; }
+.msg.bot { background: var(--bot); align-self: flex-start; border-bottom-left-radius: 4px; }
+.msg.user { background: var(--user); color: var(--accent-text); align-self: flex-end; border-bottom-right-radius: 4px; }
+
+.typing { display: flex; gap: 4px; padding: 14px; }
+.typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: bounce 1s infinite; }
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce {
+  0%, 60%, 100% { opacity: .3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 10px; }
+.chip { background: none; border: 1px solid var(--border); color: var(--text);
+  border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+
+.composer { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); }
+.composer input { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; padding: 11px 14px; font-size: 16px; outline: none; }
+.composer input:focus { border-color: var(--accent); }
+.composer button { background: var(--accent); color: var(--accent-text); border: 0;
+  border-radius: 10px; padding: 0 18px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.composer button:disabled { opacity: .5; cursor: default; }
